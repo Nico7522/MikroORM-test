@@ -1,0 +1,452 @@
+{
+  "ArticleListing": {
+    "_id": 4000,
+    "properties": {
+      "slug": {
+        "name": "slug",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "title": {
+        "name": "title",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "description": {
+        "name": "description",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "tags": {
+        "name": "tags",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "string[]",
+        "array": true,
+        "runtimeType": "string[]"
+      },
+      "author": {
+        "name": "author",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "number",
+        "array": false,
+        "runtimeType": "number"
+      },
+      "authorName": {
+        "name": "authorName",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "totalComments": {
+        "name": "totalComments",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "number",
+        "array": false,
+        "runtimeType": "number"
+      }
+    },
+    "primaryKeys": [],
+    "filters": {},
+    "hooks": {},
+    "indexes": [],
+    "uniques": [],
+    "className": "ArticleListing",
+    "path": "./dist/modules/articles/article-listing.entity.js",
+    "name": "ArticleListing",
+    "abstract": false,
+    "internal": true,
+    "constructorParams": [],
+    "toJsonParams": [],
+    "useCache": true,
+    "collection": "article_listing"
+  },
+  "Article": {
+    "_id": 3000,
+    "properties": {
+      "slug": {
+        "name": "slug",
+        "kind": "scalar",
+        "unique": true,
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "title": {
+        "name": "title",
+        "kind": "scalar",
+        "index": true,
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "description": {
+        "name": "description",
+        "kind": "scalar",
+        "length": 1000,
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "text": {
+        "name": "text",
+        "kind": "scalar",
+        "lazy": true,
+        "getter": false,
+        "setter": false,
+        "array": false,
+        "runtimeType": "string"
+      },
+      "author": {
+        "name": "author",
+        "kind": "m:1",
+        "cascade": ["persist"],
+        "owner": true,
+        "createForeignKeyConstraint": true,
+        "type": "User",
+        "array": false,
+        "runtimeType": "User"
+      },
+      "tags": {
+        "name": "tags",
+        "kind": "m:n",
+        "cascade": ["persist"],
+        "fixedOrder": false,
+        "owner": true,
+        "createForeignKeyConstraint": true,
+        "type": "Tag",
+        "array": false,
+        "runtimeType": "Tag"
+      },
+      "comments": {
+        "name": "comments",
+        "kind": "1:m",
+        "cascade": ["persist"],
+        "mappedBy": "article",
+        "eager": true,
+        "orphanRemoval": true,
+        "type": "Comment",
+        "array": false,
+        "runtimeType": "Comment"
+      }
+    },
+    "primaryKeys": [],
+    "filters": {},
+    "hooks": {},
+    "indexes": [],
+    "uniques": [],
+    "className": "Article",
+    "path": "./dist/modules/articles/article.entity.js",
+    "name": "Article",
+    "abstract": false,
+    "internal": true,
+    "constructorParams": ["title", "text", "author"],
+    "toJsonParams": [],
+    "extends": "BaseEntity",
+    "useCache": true,
+    "collection": "article"
+  },
+  "Comment": {
+    "_id": 7000,
+    "properties": {
+      "text": {
+        "name": "text",
+        "kind": "scalar",
+        "length": 1000,
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "article": {
+        "name": "article",
+        "kind": "m:1",
+        "cascade": ["persist"],
+        "owner": true,
+        "createForeignKeyConstraint": true,
+        "type": "Article",
+        "array": false,
+        "runtimeType": "Article"
+      },
+      "author": {
+        "name": "author",
+        "kind": "m:1",
+        "cascade": ["persist"],
+        "owner": true,
+        "createForeignKeyConstraint": true,
+        "type": "User",
+        "array": false,
+        "runtimeType": "User"
+      }
+    },
+    "primaryKeys": [],
+    "filters": {},
+    "hooks": {},
+    "indexes": [],
+    "uniques": [],
+    "className": "Comment",
+    "path": "./dist/modules/articles/comment.entity.js",
+    "name": "Comment",
+    "abstract": false,
+    "internal": true,
+    "constructorParams": [],
+    "toJsonParams": [],
+    "extends": "BaseEntity",
+    "useCache": true,
+    "collection": "comment"
+  },
+  "Tag": {
+    "_id": 9000,
+    "properties": {
+      "name": {
+        "name": "name",
+        "kind": "scalar",
+        "length": 20,
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "articles": {
+        "name": "articles",
+        "kind": "m:n",
+        "cascade": ["persist"],
+        "mappedBy": "tags",
+        "fixedOrder": false,
+        "type": "Article",
+        "array": false,
+        "runtimeType": "Article"
+      }
+    },
+    "primaryKeys": [],
+    "filters": {},
+    "hooks": {},
+    "indexes": [],
+    "uniques": [],
+    "className": "Tag",
+    "path": "./dist/modules/articles/tag.entity.js",
+    "name": "Tag",
+    "abstract": false,
+    "internal": true,
+    "constructorParams": [],
+    "toJsonParams": [],
+    "extends": "BaseEntity",
+    "useCache": true,
+    "collection": "tag"
+  },
+  "BaseEntity": {
+    "_id": 0,
+    "properties": {
+      "uuid": {
+        "name": "uuid",
+        "kind": "scalar",
+        "primary": true,
+        "type": "uuid",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "createdAt": {
+        "name": "createdAt",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "Date",
+        "runtimeType": "Date",
+        "array": false
+      },
+      "updatedAt": {
+        "name": "updatedAt",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "Date",
+        "runtimeType": "Date",
+        "array": false
+      }
+    },
+    "primaryKeys": ["uuid"],
+    "filters": {},
+    "hooks": {},
+    "indexes": [],
+    "uniques": [],
+    "className": "BaseEntity",
+    "path": "./dist/modules/common/base.entity.js",
+    "abstract": true,
+    "internal": true,
+    "constructorParams": [],
+    "toJsonParams": [],
+    "useCache": true,
+    "compositePK": false,
+    "simplePK": true
+  },
+  "Social": {
+    "_id": 1000,
+    "properties": {
+      "twitter": {
+        "name": "twitter",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "optional": true,
+        "runtimeType": "string"
+      },
+      "facebook": {
+        "name": "facebook",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "optional": true,
+        "runtimeType": "string"
+      },
+      "linkedin": {
+        "name": "linkedin",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "optional": true,
+        "runtimeType": "string"
+      }
+    },
+    "primaryKeys": [],
+    "filters": {},
+    "hooks": {},
+    "indexes": [],
+    "uniques": [],
+    "className": "Social",
+    "path": "./dist/modules/users/user.entity.js",
+    "name": "Social",
+    "embeddable": true,
+    "abstract": false,
+    "internal": true,
+    "constructorParams": [],
+    "toJsonParams": [],
+    "useCache": true,
+    "collection": "social"
+  },
+  "User": {
+    "_id": 2000,
+    "properties": {
+      "fullName": {
+        "name": "fullName",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "email": {
+        "name": "email",
+        "kind": "scalar",
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "password": {
+        "name": "password",
+        "kind": "scalar",
+        "hidden": true,
+        "lazy": true,
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "bio": {
+        "name": "bio",
+        "kind": "scalar",
+        "type": "text",
+        "getter": false,
+        "setter": false,
+        "default": "",
+        "array": false,
+        "runtimeType": "string"
+      },
+      "token": {
+        "name": "token",
+        "kind": "scalar",
+        "persist": false,
+        "getter": false,
+        "setter": false,
+        "type": "string",
+        "array": false,
+        "optional": true,
+        "runtimeType": "string"
+      },
+      "articles": {
+        "name": "articles",
+        "kind": "1:m",
+        "cascade": ["persist"],
+        "mappedBy": "author",
+        "type": "Article",
+        "array": false,
+        "runtimeType": "Article"
+      },
+      "social": {
+        "name": "social",
+        "type": "Social",
+        "kind": "embedded",
+        "object": true,
+        "prefix": true,
+        "array": false,
+        "optional": true,
+        "runtimeType": "Social"
+      }
+    },
+    "primaryKeys": [],
+    "filters": {},
+    "hooks": {
+      "beforeUpdate": ["hashPassword"],
+      "beforeCreate": ["hashPassword"]
+    },
+    "indexes": [],
+    "uniques": [],
+    "className": "User",
+    "path": "./dist/modules/users/user.entity.js",
+    "name": "User",
+    "abstract": false,
+    "internal": true,
+    "constructorParams": ["fullName", "email", "password"],
+    "toJsonParams": [],
+    "extends": "BaseEntity",
+    "useCache": true,
+    "collection": "user"
+  }
+}
